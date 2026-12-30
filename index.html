@@ -1,0 +1,89 @@
+<!-- Vyron Ledger: HTML Structure -->
+
+<!DOCTYPE html>
+<html lang="en">
+<link rel="icon" type="image/png" href="ledgerfavicon.png">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vyron Ledger | Personal Finance Calculator</title>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <h1 class="application-name">Vyron Ledger</h1>
+  <p class="welcome-message">Welcome to your personal finance calculator!</p>
+        <!-- Financial Overview.-->
+
+    <section class="dashboard-panel">
+        <h2>Financial Overview</h2>
+
+        <div class="overview-container">
+            <p class="overview-card"> 
+                <span class="overview-label">Total Income</span> <span id="total-income">0.00</span> 
+            </p>
+
+            <p class="overview-card"> 
+                <span class="overview-label">Total Expenses</span> <span id="total-expenses">0.00</span> 
+            </p>
+
+            <p class="overview-card"> 
+                <span class="overview-label">Available Balance</span> <span id="available-balance">0.00</span> 
+            </p>
+
+        </div>
+    </section>
+
+    <!-- Transaction Management Section -->
+  
+    <section class="dashboard-panel">
+        <h2>Transaction Management</h2>
+        <form id="transaction-form"> 
+            <label class="transaction-label" for="description">Description:</label>
+            <input required type="text" id="description" name="description" placeholder="Monthly Allowance"> 
+            <label class="transaction-label" for="amount">Amount:</label>
+            <input required type="number" id="amount" name="amount" placeholder="Amount" min="0.01" step="0.01">
+            <label class="transaction-label" for="transaction-type">Type:</label>
+            <select id="transaction-type">
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+            </select>
+            <button type="submit">Add Transaction</button>
+        </form>
+        <h2 id="transaction-historyHead">Transaction History</h2>
+        <div class="table-container">
+        <table id="transaction-table">
+            <thead>
+            <tr>
+            <th> Description </th>
+            <th> Amount </th>
+            <th> Type </th>
+            </tr>
+            </thead>
+            <tbody id="listed-transactions">
+            <!-- Transaction entries will go here -->
+            </tbody>
+        </table>
+        </div>
+    </section>
+
+    <!-- Purchase Evaluator Section -->
+    
+    <section class="dashboard-panel">
+        <h2>Purchase Evaluator</h2>
+        <form id="purchase-form">
+            <label class="evaluator-label" for="purchase-description">Purchase Description:</label>
+            <input required type="text" id="purchase-description" name="purchase-description" placeholder="Description">
+            <label class="evaluator-label" for="purchase-amount">Purchase Amount:</label>
+            <input required type="number" id="purchase-amount" name="purchase-amount" placeholder="Amount" min="0.01" step="0.01">
+            <button type="submit">Evaluate Purchase</button>
+        </form>
+        <p id="purchase-result"></p>
+    </section>
+    <script src="script.js"></script>
+</body>
+
+</html>

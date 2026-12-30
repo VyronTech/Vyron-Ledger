@@ -1,0 +1,194 @@
+/* Vyron Ledger: CSS Styling */
+
+body {
+    background-color: #101B32;
+    color: #C5CEDA;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+.application-name {
+    font-size: 50px;
+    color: #176BFF;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.welcome-message { 
+    text-align: center;
+    font-size: 20px;
+}
+
+.dashboard-panel {
+    background-color: #172640;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.transaction-card {
+    font-size: 25px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #C5CEDA;
+    box-sizing: border-box;
+    border-radius: 6px;
+    transition: border-color 0.2s ease;
+    font-size: 20px;
+}
+
+button {
+    background-color: #176BFF;
+    color: #C5CEDA;
+    padding: 12px 20px;
+    border: 1px solid #176BFF;
+    cursor: pointer;
+    box-sizing: border-box;
+    border-radius: 6px;
+    transition: background-color 0.2s ease,  border 0.2s ease;
+    font-size: 20px;
+}
+
+button:hover {
+    background-color: #1055CC;
+    border: 1px solid #1055CC;
+}
+
+.overview-container {
+    display: flex;
+    gap: 20px;
+}
+
+.overview-card {
+    background-color: #101B32;
+    padding: 20px;
+    border-radius: 8px;
+    flex: 1;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.overview-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(23, 107, 255, 0.2);
+}
+
+.overview-card span:not(.overview-label) {
+    font-size: 24px;
+    font-weight: bold;
+    color: #FFFFFF;
+}
+
+.overview-label {
+    display: block;
+    color: #C5CEDA;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.transaction-label {
+    font-size: 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.evaluator-label {
+    font-size: 20px;
+    color: #C5CEDA;
+}
+
+input:hover, select:hover {
+    border-color: #176BFF;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border: 1px solid #176BFF;
+    box-shadow: 0 0 5px #176BFF;
+}
+
+/* For Smaller Screens */
+
+@media (max-width: 600px) {
+    .application-name {
+        font-size: 50px;
+        margin-bottom: 10px;
+    } 
+    .overview-label {
+        font-size: 25px;
+        margin-bottom: 10px;
+    } 
+    .overview-container {
+        flex-direction: column;
+    }
+    .overview-card {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    .welcome-message {
+        font-size: 23px;
+        margin-bottom: 20px;
+    }   
+    .transaction-label {
+        font-size: 25px
+    }
+    .evaluator-label {
+        font-size: 25px
+    }
+    .dashboard-panel {
+        padding: 15px;
+        margin-bottom: 40px;
+        font-size: 25px;
+    }
+     input, select {
+        padding: 10px;
+        font-size: 25px;
+    }
+    button {
+        padding: 10px;
+        font-size: 25px;
+    }
+
+}
+
+/* Transaction History Table */
+
+#transaction-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+#transaction-table th,
+#transaction-table td {
+    border: 1px solid #C5CEDA;
+    padding: 12px;
+    text-align: left;
+}
+#transaction-table th {
+    background-color: #101B32;
+    color: #176BFF;
+}
+#transaction-table td:nth-child(3) {
+    text-transform: capitalize;
+}
+
+.purchase-success {
+    color: #22C55E;
+    font-weight: bold;
+}
+
+.purchase-warning {
+    color: #F87171;
+    font-weight: bold;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
